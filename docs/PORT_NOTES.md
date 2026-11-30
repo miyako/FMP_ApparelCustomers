@@ -1,0 +1,101 @@
+# Port notes — アパレル顧客管理 (app0130) → 4D 21.2
+
+Source: Claris FileMaker sample app app0130 「アパレル顧客管理」 by 株式会社スプラッシュ.
+The `.fmp12` was dumped with `fmp2json` (see `fmp.json` at the repo root); the
+dump contains tables/columns/records only — no layouts, scripts or value
+lists — so the UI was reconstructed from the original screenshots
+(`docs/ref/ss-0130-1.jpg`, `ss-0130-2.jpg`) and the app feature list.
+
+## Tables
+
+| FileMaker | 4D | Rows seeded |
+|---|---|---|
+| 顧客 | Customers | 5 |
+| 購入 | Purchases | 15 |
+| blank | — (not ported) | scratch table in the original, empty |
+
+## Field mapping
+
+### Customers (顧客)
+
+| FileMaker | 4D field | Type | Decision |
+|---|---|---|---|
+| 主キー | fmUUID | text | kept verbatim for provenance; 4D longint PK `ID` added |
+| 作成情報タイムスタンプ / 作成者 / 修正情報タイムスタンプ / 修正者 | — | | audit fields dropped |
+| 顧客番号 | customerNo | longint | 10001–10005 in the sample |
+| 氏名 | name | text | not null |
+| 氏名ふりがな | nameKana | text | |
+| 生年月日 | birthDate | date | |
+| 郵便番号 | postalCode | alpha(10) | e.g. `202-0002` |
+| 住所 | address | text | |
+| 担当者_顧客 | staff | alpha(50) | 鈴木 / 佐々木 / 斉藤 / 田中 |
+| 備考 | notes | text | |
+| 性別 | sex | alpha(10) | 男性 / 女性 (radio buttons, `radioGroup: "gender"`) |
+| 最新来店日 | computed `latestVisit` | date | **unstored calculation** — absent from every dumped record; rebuilt as `max(visits.visitDate)` in `CustomersEntity.4dm` |
+
+### Purchases (購入)
+
+| FileMaker | 4D field | Type | Decision |
+|---|---|---|---|
+| 主キー | fmUUID | text | as above |
+| audit fields | — | | dropped |
+| 顧客外部キー | customerID (FK) + fmCustomerKey | longint + text | see below |
+| 来店日 | visitDate | date | not null |
+| 天気 | weather | alpha(10) | 晴れ / 曇り / 雨 |
+| 担当者_来店 | staff | alpha(50) | |
+| メモ | memo | text | |
+| 商品名 | productName | text | not null; **verbatim** incl. trailing spaces |
+| カテゴリ | category | alpha(20) | トップス / ボトムス / アウター / その他 |
+| サイズ | size | alpha(20) | 32 / S / M / L / XL / FREE / 26cm~28cm / なし |
+| カラー | color | alpha(20) | |
+| 写真 | photo | picture | seeded empty; container pictures are not extractable via fmp2json (the dump holds internal refs like `0A`) |
+| 価格 | price | longint | one dump row holds `"9800円"` → normalised to 9800 (`Num` stops at the first non-numeric character) |
+| 備考 | notes | text | |
+
+## The 顧客外部キー encoding (key finding)
+
+`購入.顧客外部キー` does not store the related customer's UUID. It stores the
+UUID **with every hex letter `[A-F]` (and the dashes) stripped** — digits only:
+
+```
+顧客.主キー            CBF9579B-CB11-43BD-813A-CE65A5238713
+購入.顧客外部キー      95791143813655238713
+```
+
+Verified programmatically for all 15 rows: `FmUUIDDigits(customer.fmUUID) =
+purchase.fmCustomerKey` holds exactly, and each customer has exactly 3
+purchases. The mapping is re-derived at seed time (`FmUUIDDigits.4dm`) instead
+of being hardcoded, and `SeedData` throws if any key fails to resolve.
+`TestAll` re-asserts the rule, so a future schema change that silently breaks
+the relation (longint endpoints are mandatory — text endpoints are dropped by
+the 21.2 importer) is caught by the headless gate.
+
+## UI reconstruction
+
+The original layouts are unrecoverable from the `.fmp12` (not a ZIP container
+internally), so the two screens visible in the screenshots were rebuilt to
+match, and the 来店履歴 screen (not shown in any screenshot) was designed from
+the feature list: 来店履歴の記録/管理, 購入品登録, 写真登録 (1つまで),
+絞り込み検索.
+
+Startup pattern follows the 4dstartup skill: `onStartup` hops to worker 1 and
+opens the Launcher hub; tiles open child browsers as second non-blocking
+windows with reuse-by-title; 戻る uses the `cancel` standard action.
+
+## Verified on 4D 21.2 LTS (build 100695)
+
+- `xmllint --dtdvalid schemas/4dcatalog/base.dtd` — catalog OK
+- `boon formsSchema.json` — all 3 forms OK (after fixing `multiline: "wordwrap"`
+  → `"yes"`; the schema only allows `yes`/`no`/`automatic`)
+- `tool4d-lsp-stdio check-syntax` — 0 diagnostics project-wide
+- headless `TestAll` — PASS (counts, idempotency, FK integrity, digit rule,
+  computed attribute, verbatim text, price normalisation, value sets)
+- runtime captures of all three forms in `docs/shots/` (data visible after
+  `On Load`, visit list correctly sorted newest-first)
+
+## Dirty data preserved on purpose
+
+- `"SLIM CHINO PANTS　"` — trailing full-width space (U+3000)
+- `"FAKE DOWN VEST "` / `"RIBBON　HAT "` — trailing space / full-width space inside
+- `"9800円"` — the only non-numeric price (normalised; documented above)
+- カラー `Blue` on the レインコート row (lowercase mixed with uppercase elsewhere)

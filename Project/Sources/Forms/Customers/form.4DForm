@@ -1,0 +1,343 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1000,
+	"windowMinHeight": 660,
+	"windowMaxWidth": 1000,
+	"windowMaxHeight": 660,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad"],
+	"windowTitle": "顧客管理",
+	"method": "method.4dm",
+	"pages": [
+		{ "objects": {} },
+		{
+			"objects": {
+				"txtHeader": {
+					"type": "text",
+					"text": "アパレル顧客管理 V3",
+					"left": 20,
+					"top": 16,
+					"width": 220,
+					"height": 20,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#444444"
+				},
+				"btnBack": {
+					"type": "button",
+					"text": "戻る",
+					"left": 900,
+					"top": 12,
+					"width": 80,
+					"height": 26,
+					"action": "cancel"
+				},
+				"inpSearch": {
+					"type": "input",
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"left": 20,
+					"top": 46,
+					"width": 280,
+					"height": 24,
+					"placeholder": "検索（ふりがな・氏名・NO）",
+					"method": "ObjectMethods/inpSearch.4dm",
+					"events": ["onAfterKeystroke"]
+				},
+				"lbCustomers": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.customerRows",
+					"currentItemSource": "Form.selectedRow",
+					"left": 20,
+					"top": 78,
+					"width": 280,
+					"height": 520,
+					"rowHeight": "30px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"method": "ObjectMethods/lbCustomers.4dm",
+					"events": ["onSelectionChange"],
+					"columns": [
+						{
+							"name": "colNo",
+							"dataSource": "This.customerNo",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrNo", "text": "NO" }
+						},
+						{
+							"name": "colKana",
+							"dataSource": "This.nameKana",
+							"width": 110,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrKana", "text": "ふりがな" }
+						},
+						{
+							"name": "colName",
+							"dataSource": "This.name",
+							"width": 99,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrName", "text": "氏名" }
+						}
+					]
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規",
+					"left": 20,
+					"top": 608,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": ["onClick"]
+				},
+				"txtNo": {
+					"type": "text",
+					"text": "NO",
+					"left": 330,
+					"top": 60,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpNo": {
+					"type": "input",
+					"dataSource": "Form.d.customerNo",
+					"dataSourceTypeHint": "number",
+					"left": 395,
+					"top": 56,
+					"width": 90,
+					"height": 24,
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none"
+				},
+				"txtName": {
+					"type": "text",
+					"text": "氏名",
+					"left": 330,
+					"top": 96,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpName": {
+					"type": "input",
+					"dataSource": "Form.d.name",
+					"dataSourceTypeHint": "text",
+					"left": 395,
+					"top": 92,
+					"width": 255,
+					"height": 24
+				},
+				"txtKana": {
+					"type": "text",
+					"text": "ふりがな",
+					"left": 330,
+					"top": 132,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpKana": {
+					"type": "input",
+					"dataSource": "Form.d.nameKana",
+					"dataSourceTypeHint": "text",
+					"left": 395,
+					"top": 128,
+					"width": 255,
+					"height": 24
+				},
+				"txtZip": {
+					"type": "text",
+					"text": "〒",
+					"left": 330,
+					"top": 168,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpZip": {
+					"type": "input",
+					"dataSource": "Form.d.postalCode",
+					"dataSourceTypeHint": "text",
+					"left": 395,
+					"top": 164,
+					"width": 120,
+					"height": 24
+				},
+				"txtAddr": {
+					"type": "text",
+					"text": "住所",
+					"left": 330,
+					"top": 204,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpAddr": {
+					"type": "input",
+					"dataSource": "Form.d.address",
+					"dataSourceTypeHint": "text",
+					"left": 395,
+					"top": 200,
+					"width": 255,
+					"height": 40,
+					"multiline": "yes"
+				},
+				"txtBirth": {
+					"type": "text",
+					"text": "生年月日",
+					"left": 330,
+					"top": 256,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpBirth": {
+					"type": "input",
+					"dataSource": "Form.d.birthDate",
+					"dataSourceTypeHint": "date",
+					"left": 395,
+					"top": 252,
+					"width": 120,
+					"height": 24,
+					"dateFormat": "systemShort"
+				},
+				"txtSex": {
+					"type": "text",
+					"text": "性別",
+					"left": 330,
+					"top": 292,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"radioMale": {
+					"type": "radio",
+					"text": "男性",
+					"left": 395,
+					"top": 290,
+					"width": 70,
+					"height": 22,
+					"dataSource": "Form.isMale",
+					"radioGroup": "gender"
+				},
+				"radioFemale": {
+					"type": "radio",
+					"text": "女性",
+					"left": 470,
+					"top": 290,
+					"width": 70,
+					"height": 22,
+					"dataSource": "Form.isFemale",
+					"radioGroup": "gender"
+				},
+				"txtNotes": {
+					"type": "text",
+					"text": "備考",
+					"left": 330,
+					"top": 328,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpNotes": {
+					"type": "input",
+					"dataSource": "Form.d.notes",
+					"dataSourceTypeHint": "text",
+					"left": 395,
+					"top": 324,
+					"width": 255,
+					"height": 140,
+					"multiline": "yes"
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 330,
+					"top": 608,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": ["onClick"]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 430,
+					"top": 608,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": ["onClick"]
+				},
+				"txtVisitsTitle": {
+					"type": "text",
+					"text": "来店履歴",
+					"left": 670,
+					"top": 46,
+					"width": 120,
+					"height": 20,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#444444"
+				},
+				"lbVisits": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.visitRows",
+					"left": 670,
+					"top": 74,
+					"width": 310,
+					"height": 524,
+					"rowHeight": "30px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"columns": [
+						{
+							"name": "colVisitDate",
+							"dataSource": "This.dateText",
+							"width": 92,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrVisitDate", "text": "来店日" }
+						},
+						{
+							"name": "colProduct",
+							"dataSource": "This.productName",
+							"width": 118,
+							"minWidth": 80,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrProduct", "text": "購入品" }
+						},
+						{
+							"name": "colStaff",
+							"dataSource": "This.staff",
+							"width": 85,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrStaff", "text": "接客担当者" }
+						}
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_ApparelCustomers" uuid="B0000000000000000000000000000001" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Customers" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmUUID" uuid="F0010002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.主キー (original UUID, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="customerNo" uuid="F0010003000000000000000000000000" type="4" not_null="true" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.顧客番号 (10001..)</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0010004000000000000000000000000" type="14" not_null="true" never_null="true" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.氏名</comment>
+			</field_extra>
+		</field>
+		<field name="nameKana" uuid="F0010005000000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.氏名ふりがな</comment>
+			</field_extra>
+		</field>
+		<field name="birthDate" uuid="F0010006000000000000000000000000" type="8" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.生年月日</comment>
+			</field_extra>
+		</field>
+		<field name="postalCode" uuid="F0010007000000000000000000000000" type="10" limiting_length="10" id="7">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.郵便番号 (e.g. 202-0002)</comment>
+			</field_extra>
+		</field>
+		<field name="address" uuid="F0010008000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.住所</comment>
+			</field_extra>
+		</field>
+		<field name="staff" uuid="F0010009000000000000000000000000" type="10" limiting_length="50" id="9">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.担当者_顧客 (接客担当者)</comment>
+			</field_extra>
+		</field>
+		<field name="notes" uuid="F0010010000000000000000000000000" type="14" id="10">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.備考</comment>
+			</field_extra>
+		</field>
+		<field name="sex" uuid="F0010011000000000000000000000000" type="10" limiting_length="10" id="11">
+			<field_extra>
+				<comment format="text">FileMaker 顧客.性別 (男性/女性)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">FileMaker table 顧客 (5 sample rows). FileMaker 最新来店日 was an unstored calculation — rebuilt as the computed attribute CustomersEntity.latestVisit.</comment>
+		</table_extra>
+	</table>
+	<table name="Purchases" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
+		<field name="fmUUID" uuid="F0020002000000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 購入.主キー (original UUID, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="customerID" uuid="F0020003000000000000000000000000" type="4" not_null="true" never_null="true" id="3">
+			<field_extra>
+				<comment format="text">FK to Customers.ID. FileMaker 購入.顧客外部キー stored the related UUID with every hex letter [A-F] stripped (digits only); resolved to the longint key at seed time, the original token kept in fmCustomerKey.</comment>
+			</field_extra>
+		</field>
+		<field name="fmCustomerKey" uuid="F0020004000000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 購入.顧客外部キー (original digit-only token, verbatim)</comment>
+			</field_extra>
+		</field>
+		<field name="visitDate" uuid="F0020005000000000000000000000000" type="8" not_null="true" never_null="true" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 購入.来店日</comment>
+			</field_extra>
+		</field>
+		<field name="weather" uuid="F0020006000000000000000000000000" type="10" limiting_length="10" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 購入.天気 (晴れ/曇り/雨)</comment>
+			</field_extra>
+		</field>
+		<field name="staff" uuid="F0020007000000000000000000000000" type="10" limiting_length="50" id="7">
+			<field_extra>
+				<comment format="text">FileMaker 購入.担当者_来店</comment>
+			</field_extra>
+		</field>
+		<field name="memo" uuid="F0020008000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">FileMaker 購入.メモ</comment>
+			</field_extra>
+		</field>
+		<field name="productName" uuid="F0020009000000000000000000000000" type="14" not_null="true" never_null="true" id="9">
+			<field_extra>
+				<comment format="text">FileMaker 購入.商品名 (verbatim, trailing spaces preserved)</comment>
+			</field_extra>
+		</field>
+		<field name="category" uuid="F0020010000000000000000000000000" type="10" limiting_length="20" id="10">
+			<field_extra>
+				<comment format="text">FileMaker 購入.カテゴリ (トップス/ボトムス/アウター/その他)</comment>
+			</field_extra>
+		</field>
+		<field name="size" uuid="F0020011000000000000000000000000" type="10" limiting_length="20" id="11">
+			<field_extra>
+				<comment format="text">FileMaker 購入.サイズ</comment>
+			</field_extra>
+		</field>
+		<field name="color" uuid="F0020012000000000000000000000000" type="10" limiting_length="20" id="12">
+			<field_extra>
+				<comment format="text">FileMaker 購入.カラー</comment>
+			</field_extra>
+		</field>
+		<field name="photo" uuid="F0020013000000000000000000000000" type="12" id="13">
+			<field_extra>
+				<comment format="text">FileMaker 購入.写真 (container, 1 picture max). fmptools does not extract container pictures — seeded empty.</comment>
+			</field_extra>
+		</field>
+		<field name="price" uuid="F0020014000000000000000000000000" type="4" id="14">
+			<field_extra>
+				<comment format="text"><![CDATA[FileMaker 購入.価格. One dump row holds "9800円" — normalised to 9800 at seed time (decision recorded in README).]]></comment>
+			</field_extra>
+		</field>
+		<field name="notes" uuid="F0020015000000000000000000000000" type="14" id="15">
+			<field_extra>
+				<comment format="text">FileMaker 購入.備考</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+		<table_extra>
+			<comment format="text">FileMaker table 購入 (15 sample rows); one row per purchased item on a visit.</comment>
+		</table_extra>
+	</table>
+	<relation uuid="00000010000000000000000000000001" name_Nto1="customer" name_1toN="visits" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0020003000000000000000000000000" name="customerID">
+				<table_ref uuid="A0020000000000000000000000000000" name="Purchases"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0010001000000000000000000000000" name="ID">
+				<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="1">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="Customers"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="1">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Purchases"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0020003000000000000000000000000" type="3">
+		<field_ref uuid="F0020003000000000000000000000000" name="customerID">
+			<table_ref uuid="A0020000000000000000000000000000" name="Purchases"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

@@ -1,0 +1,523 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1100,
+	"windowMinHeight": 680,
+	"windowMaxWidth": 1100,
+	"windowMaxHeight": 680,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad"],
+	"windowTitle": "来店履歴",
+	"method": "method.4dm",
+	"pages": [
+		{ "objects": {} },
+		{
+			"objects": {
+				"txtHeader": {
+					"type": "text",
+					"text": "アパレル顧客管理 V3",
+					"left": 20,
+					"top": 16,
+					"width": 220,
+					"height": 20,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#444444"
+				},
+				"btnBack": {
+					"type": "button",
+					"text": "戻る",
+					"left": 960,
+					"top": 12,
+					"width": 120,
+					"height": 26,
+					"action": "cancel"
+				},
+				"txtFDate": {
+					"type": "text",
+					"text": "来店日",
+					"left": 20,
+					"top": 18,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpFDateFrom": {
+					"type": "input",
+					"dataSource": "Form.fDateFrom",
+					"dataSourceTypeHint": "date",
+					"left": 80,
+					"top": 14,
+					"width": 110,
+					"height": 24,
+					"dateFormat": "systemShort"
+				},
+				"txtFTo": {
+					"type": "text",
+					"text": "～",
+					"left": 196,
+					"top": 18,
+					"width": 20,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpFDateTo": {
+					"type": "input",
+					"dataSource": "Form.fDateTo",
+					"dataSourceTypeHint": "date",
+					"left": 220,
+					"top": 14,
+					"width": 110,
+					"height": 24,
+					"dateFormat": "systemShort"
+				},
+				"txtFWeather": {
+					"type": "text",
+					"text": "天気",
+					"left": 350,
+					"top": 18,
+					"width": 40,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpFWeather": {
+					"type": "dropdown",
+					"dataSource": "Form.fWeather",
+					"dataSourceTypeHint": "object",
+					"left": 395,
+					"top": 14,
+					"width": 100,
+					"height": 24
+				},
+				"txtFCategory": {
+					"type": "text",
+					"text": "カテゴリ",
+					"left": 515,
+					"top": 18,
+					"width": 50,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpFCategory": {
+					"type": "dropdown",
+					"dataSource": "Form.fCategory",
+					"dataSourceTypeHint": "object",
+					"left": 570,
+					"top": 14,
+					"width": 120,
+					"height": 24
+				},
+				"txtFStaff": {
+					"type": "text",
+					"text": "担当",
+					"left": 710,
+					"top": 18,
+					"width": 40,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpFStaff": {
+					"type": "dropdown",
+					"dataSource": "Form.fStaff",
+					"dataSourceTypeHint": "object",
+					"left": 755,
+					"top": 14,
+					"width": 100,
+					"height": 24
+				},
+				"txtFSearch": {
+					"type": "text",
+					"text": "検索",
+					"left": 20,
+					"top": 50,
+					"width": 40,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpFText": {
+					"type": "input",
+					"dataSource": "Form.fText",
+					"dataSourceTypeHint": "text",
+					"left": 80,
+					"top": 46,
+					"width": 220,
+					"height": 24,
+					"placeholder": "商品名・顧客名"
+				},
+				"btnFilter": {
+					"type": "button",
+					"text": "絞り込み",
+					"left": 310,
+					"top": 44,
+					"width": 90,
+					"height": 26,
+					"method": "ObjectMethods/btnFilter.4dm",
+					"events": ["onClick"]
+				},
+				"btnClear": {
+					"type": "button",
+					"text": "クリア",
+					"left": 410,
+					"top": 44,
+					"width": 90,
+					"height": 26,
+					"method": "ObjectMethods/btnClear.4dm",
+					"events": ["onClick"]
+				},
+				"lbVisits": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.visitRows",
+					"currentItemSource": "Form.selectedRow",
+					"left": 20,
+					"top": 84,
+					"width": 1060,
+					"height": 280,
+					"rowHeight": "28px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"method": "ObjectMethods/lbVisits.4dm",
+					"events": ["onSelectionChange"],
+					"columns": [
+						{
+							"name": "colDate",
+							"dataSource": "This.dateText",
+							"width": 92,
+							"minWidth": 70,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrDate", "text": "来店日" }
+						},
+						{
+							"name": "colCustomer",
+							"dataSource": "This.customerLabel",
+							"width": 150,
+							"minWidth": 100,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrCustomer", "text": "顧客" }
+						},
+						{
+							"name": "colProduct",
+							"dataSource": "This.productName",
+							"width": 210,
+							"minWidth": 120,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrProduct", "text": "商品名" }
+						},
+						{
+							"name": "colCategory",
+							"dataSource": "This.category",
+							"width": 90,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrCategory", "text": "カテゴリ" }
+						},
+						{
+							"name": "colSize",
+							"dataSource": "This.size",
+							"width": 100,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrSize", "text": "サイズ" }
+						},
+						{
+							"name": "colColor",
+							"dataSource": "This.color",
+							"width": 90,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrColor", "text": "カラー" }
+						},
+						{
+							"name": "colPrice",
+							"dataSource": "This.priceText",
+							"width": 80,
+							"minWidth": 60,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrPrice", "text": "価格" }
+						},
+						{
+							"name": "colStaff",
+							"dataSource": "This.staff",
+							"width": 80,
+							"minWidth": 50,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": { "name": "hdrStaff", "text": "担当" }
+						}
+					]
+				},
+				"grpDetail": {
+					"type": "groupBox",
+					"text": "選択した来店記録",
+					"left": 20,
+					"top": 380,
+					"width": 1060,
+					"height": 270,
+					"stroke": "#AAAAAA"
+				},
+				"txtDCustomer": {
+					"type": "text",
+					"text": "顧客",
+					"left": 40,
+					"top": 412,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpDCustomer": {
+					"type": "dropdown",
+					"dataSource": "Form.dCustomer",
+					"dataSourceTypeHint": "object",
+					"left": 105,
+					"top": 408,
+					"width": 220,
+					"height": 24
+				},
+				"txtDDate": {
+					"type": "text",
+					"text": "来店日",
+					"left": 40,
+					"top": 446,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDDate": {
+					"type": "input",
+					"dataSource": "Form.d.visitDate",
+					"dataSourceTypeHint": "date",
+					"left": 105,
+					"top": 442,
+					"width": 110,
+					"height": 24,
+					"dateFormat": "systemShort"
+				},
+				"txtDWeather": {
+					"type": "text",
+					"text": "天気",
+					"left": 40,
+					"top": 480,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpDWeather": {
+					"type": "dropdown",
+					"dataSource": "Form.dWeather",
+					"dataSourceTypeHint": "object",
+					"left": 105,
+					"top": 476,
+					"width": 100,
+					"height": 24
+				},
+				"txtDStaff": {
+					"type": "text",
+					"text": "担当",
+					"left": 40,
+					"top": 514,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpDStaff": {
+					"type": "dropdown",
+					"dataSource": "Form.dStaff",
+					"dataSourceTypeHint": "object",
+					"left": 105,
+					"top": 510,
+					"width": 100,
+					"height": 24
+				},
+				"txtDProduct": {
+					"type": "text",
+					"text": "商品名",
+					"left": 350,
+					"top": 412,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDProduct": {
+					"type": "input",
+					"dataSource": "Form.d.productName",
+					"dataSourceTypeHint": "text",
+					"left": 415,
+					"top": 408,
+					"width": 250,
+					"height": 24
+				},
+				"txtDCategory": {
+					"type": "text",
+					"text": "カテゴリ",
+					"left": 350,
+					"top": 446,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"drpDCategory": {
+					"type": "dropdown",
+					"dataSource": "Form.dCategory",
+					"dataSourceTypeHint": "object",
+					"left": 415,
+					"top": 442,
+					"width": 130,
+					"height": 24
+				},
+				"txtDSize": {
+					"type": "text",
+					"text": "サイズ",
+					"left": 350,
+					"top": 480,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDSize": {
+					"type": "input",
+					"dataSource": "Form.d.size",
+					"dataSourceTypeHint": "text",
+					"left": 415,
+					"top": 476,
+					"width": 130,
+					"height": 24
+				},
+				"txtDColor": {
+					"type": "text",
+					"text": "カラー",
+					"left": 350,
+					"top": 514,
+					"width": 60,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDColor": {
+					"type": "input",
+					"dataSource": "Form.d.color",
+					"dataSourceTypeHint": "text",
+					"left": 415,
+					"top": 510,
+					"width": 130,
+					"height": 24
+				},
+				"txtDPrice": {
+					"type": "text",
+					"text": "価格",
+					"left": 690,
+					"top": 412,
+					"width": 50,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDPrice": {
+					"type": "input",
+					"dataSource": "Form.d.price",
+					"dataSourceTypeHint": "number",
+					"left": 745,
+					"top": 408,
+					"width": 110,
+					"height": 24,
+					"numberFormat": "###,###"
+				},
+				"txtDMemo": {
+					"type": "text",
+					"text": "メモ",
+					"left": 690,
+					"top": 446,
+					"width": 50,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDMemo": {
+					"type": "input",
+					"dataSource": "Form.d.memo",
+					"dataSourceTypeHint": "text",
+					"left": 745,
+					"top": 442,
+					"width": 190,
+					"height": 40,
+					"multiline": "yes"
+				},
+				"txtDNotes": {
+					"type": "text",
+					"text": "備考",
+					"left": 690,
+					"top": 496,
+					"width": 50,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDNotes": {
+					"type": "input",
+					"dataSource": "Form.d.notes",
+					"dataSourceTypeHint": "text",
+					"left": 745,
+					"top": 492,
+					"width": 190,
+					"height": 40,
+					"multiline": "yes"
+				},
+				"txtDPhoto": {
+					"type": "text",
+					"text": "写真",
+					"left": 960,
+					"top": 412,
+					"width": 50,
+					"height": 20,
+					"stroke": "#444444"
+				},
+				"inpDPhoto": {
+					"type": "input",
+					"dataSource": "Form.dPhoto",
+					"dataSourceTypeHint": "picture",
+					"left": 960,
+					"top": 438,
+					"width": 100,
+					"height": 100
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 40,
+					"top": 560,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": ["onClick"]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 140,
+					"top": 560,
+					"width": 90,
+					"height": 28,
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": ["onClick"]
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規記録",
+					"left": 240,
+					"top": 560,
+					"width": 110,
+					"height": 28,
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": ["onClick"]
+				}
+			}
+		}
+	]
+}

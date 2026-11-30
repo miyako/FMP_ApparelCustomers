@@ -1,0 +1,121 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 640,
+	"windowMinHeight": 420,
+	"windowMaxWidth": 640,
+	"windowMaxHeight": 420,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": ["onLoad"],
+	"windowTitle": "アパレル顧客管理",
+	"method": "method.4dm",
+	"pages": [
+		{ "objects": {} },
+		{
+			"objects": {
+				"rectBg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 640,
+					"height": 420,
+					"fill": "#F6F3EE",
+					"stroke": "#D8D2C6",
+					"strokeWidth": 1
+				},
+				"txtVersion": {
+					"type": "text",
+					"text": "アパレル顧客管理 V3",
+					"left": 200,
+					"top": 24,
+					"width": 240,
+					"height": 22,
+					"fontSize": 13,
+					"stroke": "#666666",
+					"textAlign": "center"
+				},
+				"btnAbout": {
+					"type": "button",
+					"text": "About",
+					"left": 470,
+					"top": 56,
+					"width": 76,
+					"height": 26,
+					"method": "ObjectMethods/btnAbout.4dm",
+					"events": ["onClick"]
+				},
+				"btnInfo": {
+					"type": "button",
+					"text": "Info",
+					"left": 552,
+					"top": 56,
+					"width": 64,
+					"height": 26,
+					"method": "ObjectMethods/btnInfo.4dm",
+					"events": ["onClick"]
+				},
+				"txtBig": {
+					"type": "text",
+					"text": "アパレル顧客管理",
+					"left": 140,
+					"top": 150,
+					"width": 360,
+					"height": 52,
+					"fontSize": 32,
+					"fontWeight": "bold",
+					"stroke": "#3A3A3A",
+					"textAlign": "center"
+				},
+				"txtSub": {
+					"type": "text",
+					"text": "顧客情報と来店履歴を記録し、次回の接客に活かします",
+					"left": 140,
+					"top": 214,
+					"width": 360,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#777777",
+					"textAlign": "center"
+				},
+				"btnCustomers": {
+					"type": "button",
+					"text": "顧客管理",
+					"left": 120,
+					"top": 280,
+					"width": 180,
+					"height": 52,
+					"fontSize": 16,
+					"method": "ObjectMethods/btnCustomers.4dm",
+					"events": ["onClick"]
+				},
+				"btnVisits": {
+					"type": "button",
+					"text": "来店履歴",
+					"left": 340,
+					"top": 280,
+					"width": 180,
+					"height": 52,
+					"fontSize": 16,
+					"method": "ObjectMethods/btnVisits.4dm",
+					"events": ["onClick"]
+				},
+				"txtCredit": {
+					"type": "text",
+					"text": "Original sample app: Claris「アパレル顧客管理」(app0130) / 株式会社スプラッシュ",
+					"left": 60,
+					"top": 388,
+					"width": 520,
+					"height": 18,
+					"fontSize": 10,
+					"stroke": "#999999",
+					"textAlign": "center"
+				}
+			}
+		}
+	]
+}
