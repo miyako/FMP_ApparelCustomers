@@ -92,6 +92,9 @@ windows with reuse-by-title; 戻る uses the `cancel` standard action.
   computed attribute, verbatim text, price normalisation, value sets)
 - runtime captures of all three forms in `docs/shots/` (data visible after
   `On Load`, visit list correctly sorted newest-first)
+- both 新規 buttons call `GOTO OBJECT(*; …)` after creating the record, so
+  keyboard focus lands on the first field of the input form (氏名 / 顧客)
+  instead of staying on the button
 - **`colorScheme: "light"` pinned on every form** (4dform skill, app 0140
   round): this Mac runs Dark mode, and without the pin the button labels
   rendered white-on-white — pixel histogram of the first Launcher capture
