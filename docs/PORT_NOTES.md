@@ -116,6 +116,21 @@ windows with reuse-by-title; 戻る uses the `cancel` standard action.
   (date/dropdown row → top 46, 検索 row → top 76, listbox → top 116) and
   a geometric overlap scan of the form now reports zero non-groupBox
   overlaps
+- **compile gate** (`CompileAll.4dm`): `tool4d-lsp-stdio check-syntax` /
+  `validate` are interpreter-grade and pass code that only the compiler
+  rejects — the 4dlsp skill documents this, and it bit for real: the IDE's
+  構文チェック flagged 5 compiled-mode type errors (Boolean `CONFIRM(...)`
+  compared `#1`; `throw("text")` without the required Integer errorCode)
+  that check-syntax reported as 0 diagnostics. `Compile project` is the
+  headless equivalent of the compiler: drive it with the full 4D binary
+  (`--startup-method=CompileAll`), poll the status JSON it writes, kill the
+  process afterwards (`QUIT 4D` hangs there and the instance keeps the data
+  file locked). tool4d cannot drive it — the compiler's progress MESSAGE
+  gets intercepted and aborts the method even under `MESSAGES OFF`. The
+  gate was validated with a negative control (reintroduced broken `throw`
+  → `success: false` with the same タイプが一致しません the IDE reported).
+  Also: `CONFIRM` is a procedure — read `OK` after it (pitfalls.md 482);
+  `throw` requires `throw(errorCode; description)` or `throw(errorObj)`
 - **写真 (photos)**: the original .fmp12 does contain images — 3 of 15
   購入 records carry container refs (`0A\ue000`, `08\ue000`, `0C\ue000`)
   and the file embeds three 478×640 JPEGs. fmp2json exports only the

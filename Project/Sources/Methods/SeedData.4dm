@@ -78,7 +78,7 @@ For ($i; 0; $customerRows.length-1)
 	If ($status.success)
 		$keyMap[FmUUIDDigits($row.fmUUID)]:=$e.ID
 	Else
-		throw("SeedData: customer save failed: "+$status.statusText)
+		throw(1001; "SeedData: customer save failed: "+$status.statusText)
 	End if
 End for
 
@@ -90,7 +90,7 @@ For ($i; 0; $purchaseRows.length-1)
 	$row:=$purchaseRows[$i]
 	$customerID:=$keyMap[$row.fmCustomerKey]
 	If ($customerID=Null)
-		throw("SeedData: fmCustomerKey did not resolve to a customer: "+$row.fmCustomerKey)
+		throw(1002; "SeedData: fmCustomerKey did not resolve to a customer: "+$row.fmCustomerKey)
 	End if
 	$p:=ds.Purchases.new()
 	$p.fmUUID:=$row.fmUUID
@@ -112,6 +112,6 @@ For ($i; 0; $purchaseRows.length-1)
 	End if
 	$status:=$p.save()
 	If (Not($status.success))
-		throw("SeedData: purchase save failed: "+$status.statusText)
+		throw(1003; "SeedData: purchase save failed: "+$status.statusText)
 	End if
 End for

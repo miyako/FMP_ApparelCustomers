@@ -12,7 +12,8 @@ If ($e=Null)
 	return
 End if
 
-If (CONFIRM("この顧客を削除しますか？"; "削除")#1)
+CONFIRM("この顧客を削除しますか？"; "削除")
+If (OK#1)
 	return
 End if
 

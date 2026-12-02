@@ -10,7 +10,8 @@ If ($e=Null)
 	return
 End if
 
-If (CONFIRM("この来店記録を削除しますか？"; "削除")#1)
+CONFIRM("この来店記録を削除しますか？"; "削除")
+If (OK#1)
 	return
 End if
 
