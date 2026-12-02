@@ -43,7 +43,7 @@
 					"type": "text",
 					"text": "来店日",
 					"left": 20,
-					"top": 18,
+					"top": 50,
 					"width": 60,
 					"height": 20,
 					"stroke": "#444444"
@@ -54,7 +54,7 @@
 					"dataSourceTypeHint": "date",
 					"multiline": "no",
 					"left": 80,
-					"top": 14,
+					"top": 46,
 					"width": 110,
 					"height": 24,
 					"dateFormat": "systemShort"
@@ -63,7 +63,7 @@
 					"type": "text",
 					"text": "～",
 					"left": 196,
-					"top": 18,
+					"top": 50,
 					"width": 20,
 					"height": 20,
 					"stroke": "#444444"
@@ -74,7 +74,7 @@
 					"dataSourceTypeHint": "date",
 					"multiline": "no",
 					"left": 220,
-					"top": 14,
+					"top": 46,
 					"width": 110,
 					"height": 24,
 					"dateFormat": "systemShort"
@@ -83,7 +83,7 @@
 					"type": "text",
 					"text": "天気",
 					"left": 350,
-					"top": 18,
+					"top": 50,
 					"width": 40,
 					"height": 20,
 					"stroke": "#444444"
@@ -93,7 +93,7 @@
 					"dataSource": "Form.fWeather",
 					"dataSourceTypeHint": "object",
 					"left": 395,
-					"top": 14,
+					"top": 46,
 					"width": 100,
 					"height": 24
 				},
@@ -101,7 +101,7 @@
 					"type": "text",
 					"text": "カテゴリ",
 					"left": 515,
-					"top": 18,
+					"top": 50,
 					"width": 50,
 					"height": 20,
 					"stroke": "#444444"
@@ -111,7 +111,7 @@
 					"dataSource": "Form.fCategory",
 					"dataSourceTypeHint": "object",
 					"left": 570,
-					"top": 14,
+					"top": 46,
 					"width": 120,
 					"height": 24
 				},
@@ -119,7 +119,7 @@
 					"type": "text",
 					"text": "担当",
 					"left": 710,
-					"top": 18,
+					"top": 50,
 					"width": 40,
 					"height": 20,
 					"stroke": "#444444"
@@ -129,7 +129,7 @@
 					"dataSource": "Form.fStaff",
 					"dataSourceTypeHint": "object",
 					"left": 755,
-					"top": 14,
+					"top": 46,
 					"width": 100,
 					"height": 24
 				},
@@ -137,7 +137,7 @@
 					"type": "text",
 					"text": "検索",
 					"left": 20,
-					"top": 50,
+					"top": 82,
 					"width": 40,
 					"height": 20,
 					"stroke": "#444444"
@@ -148,7 +148,7 @@
 					"dataSourceTypeHint": "text",
 					"multiline": "no",
 					"left": 80,
-					"top": 46,
+					"top": 78,
 					"width": 220,
 					"height": 24,
 					"placeholder": "商品名・顧客名"
@@ -157,7 +157,7 @@
 					"type": "button",
 					"text": "絞り込み",
 					"left": 310,
-					"top": 44,
+					"top": 76,
 					"width": 90,
 					"height": 26,
 					"method": "ObjectMethods/btnFilter.4dm",
@@ -167,7 +167,7 @@
 					"type": "button",
 					"text": "クリア",
 					"left": 410,
-					"top": 44,
+					"top": 76,
 					"width": 90,
 					"height": 26,
 					"method": "ObjectMethods/btnClear.4dm",
@@ -179,7 +179,7 @@
 					"dataSource": "Form.visitRows",
 					"currentItemSource": "Form.selectedRow",
 					"left": 20,
-					"top": 84,
+					"top": 116,
 					"width": 1060,
 					"height": 280,
 					"rowHeight": "28px",

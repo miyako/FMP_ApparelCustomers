@@ -31,5 +31,9 @@ If (FORM Event.code=On Load)
 	Form.dPhoto:=Null
 	Form.selectedRow:=Null
 
+	// the 顧客 popup is disabled unless a new record is unsaved
+	Form.isNew:=False
+	OBJECT SET ENABLED(*; "drpDCustomer"; False)
+
 	Form.visitRows:=VisitsListRows(Null; Null; ""; ""; ""; "")
 End if

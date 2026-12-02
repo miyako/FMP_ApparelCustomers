@@ -104,6 +104,28 @@ windows with reuse-by-title; 戻る uses the `cancel` standard action.
 - both 新規 buttons are `"focusable": false` (clicking them does not claim
   focus) and call `GOTO OBJECT(*; …)` after creating the record, so
   keyboard focus lands on the first field of the input form (氏名 / 顧客)
+- the 来店履歴 detail 顧客 popup is toggled with
+  `OBJECT SET ENABLED(*; "drpDCustomer"; …)`: enabled only while a new
+  record is unsaved (`VisitsNew`), disabled on load and whenever an
+  existing record is loaded (`VisitsLoadDetail`); re-enabled state is not
+  needed after 保存 because `VisitsRefresh` → `VisitsLoadDetail` re-locks.
+  The popup is the only way to attach a customer to a new 来店記録, so it
+  must stay usable in the new-record state
+- the Visits filter rows originally sat on the same y-band as the page
+  title `txtHeader` and rendered on top of it; rows shifted down 32 px
+  (date/dropdown row → top 46, 検索 row → top 76, listbox → top 116) and
+  a geometric overlap scan of the form now reports zero non-groupBox
+  overlaps
+- **写真 (photos)**: the original .fmp12 does contain images — 3 of 15
+  購入 records carry container refs (`0A\ue000`, `08\ue000`, `0C\ue000`)
+  and the file embeds three 478×640 JPEGs. fmp2json exports only the
+  placeholder refs (documented limitation), so the port's 写真 field
+  seeds empty. Recovering the payloads requires decoding FileMaker's
+  chunked blob storage: 4096-byte blocks, each holding up to four
+  1000-byte sub-chunks prefixed `07 <idx> 03 e8`, with the MAIN image
+  stream, an XOR-obfuscated FNAM stream and metadata atoms (DPI_/SIZE/
+  ilst) interleaved; the per-chunk stream identity is not yet decoded,
+  so wiring the images in is deferred (candidate 4dfmp12 enhancement)
 - **`colorScheme: "light"` pinned on every form** (4dform skill, app 0140
   round): this Mac runs Dark mode, and without the pin the button labels
   rendered white-on-white — pixel histogram of the first Launcher capture

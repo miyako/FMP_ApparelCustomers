@@ -10,6 +10,9 @@ If ($e=Null)
 	return
 End if
 
+Form.isNew:=False
+OBJECT SET ENABLED(*; "drpDCustomer"; False)
+
 Form.d:=New object("id"; $e.ID; "visitDate"; $e.visitDate; "productName"; $e.productName; "size"; $e.size; "color"; $e.color; "price"; $e.price; "memo"; NzText($e.memo); "notes"; NzText($e.notes))
 Form.dPhoto:=$e.photo
 VisitsSetDropdown(Form.dWeather; $e.weather)
