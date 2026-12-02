@@ -97,6 +97,7 @@
 				},
 				"btnNew": {
 					"type": "button",
+					"focusable": false,
 					"text": "新規",
 					"left": 20,
 					"top": 608,

@@ -510,6 +510,7 @@
 				},
 				"btnNew": {
 					"type": "button",
+					"focusable": false,
 					"text": "新規記録",
 					"left": 240,
 					"top": 560,
