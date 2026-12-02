@@ -92,6 +92,15 @@ windows with reuse-by-title; 戻る uses the `cancel` standard action.
   computed attribute, verbatim text, price normalisation, value sets)
 - runtime captures of all three forms in `docs/shots/` (data visible after
   `On Load`, visit list correctly sorted newest-first)
+- `rightMargin`/`bottomMargin` are 20 on the two browser forms (0 on the
+  Launcher, whose full-bleed background rectangle must reach the window
+  edge). With auto-sized forms and 0 margins the edge buttons *were* the
+  form boundary — the 新規 row and 戻る touched the window edge. Windows
+  verified to open at exactly the new form size (1000×656 / 1100×670)
+- single-line inputs carry an explicit `"multiline": "no"` (search, NO,
+  氏名, ふりがな, 〒, 生年月日; Visits filter row and 購入品/サイズ/カラー/
+  単価/来店日); only the free-text fields (住所, 備考, メモ) keep
+  `"multiline": "yes"`
 - both 新規 buttons are `"focusable": false` (clicking them does not claim
   focus) and call `GOTO OBJECT(*; …)` after creating the record, so
   keyboard focus lands on the first field of the input form (氏名 / 顧客)
