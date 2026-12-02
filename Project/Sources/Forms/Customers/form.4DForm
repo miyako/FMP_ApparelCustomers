@@ -5,6 +5,7 @@
 	},
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
+	"colorScheme": "light",
 	"windowMinWidth": 1000,
 	"windowMinHeight": 660,
 	"windowMaxWidth": 1000,

@@ -92,6 +92,11 @@ windows with reuse-by-title; 戻る uses the `cancel` standard action.
   computed attribute, verbatim text, price normalisation, value sets)
 - runtime captures of all three forms in `docs/shots/` (data visible after
   `On Load`, visit list correctly sorted newest-first)
+- **`colorScheme: "light"` pinned on every form** (4dform skill, app 0140
+  round): this Mac runs Dark mode, and without the pin the button labels
+  rendered white-on-white — pixel histogram of the first Launcher capture
+  showed 0.0 % dark pixels in all four button regions; after the pin the
+  same regions measure 2.5–4.1 % dark and OCR reads every label cleanly.
 
 ## Dirty data preserved on purpose
 
